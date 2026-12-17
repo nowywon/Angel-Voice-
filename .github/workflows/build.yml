@@ -1,0 +1,13 @@
+name: Build ANGEL VOICE
+on: workflow_dispatch
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+      - run: cmake --build build --config Release --target AngelVoice_VST3 --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ANGEL-VOICE-VST3
+          path: build/AngelVoice_artefacts/Release/VST3
